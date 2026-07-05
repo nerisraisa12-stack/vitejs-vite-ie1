@@ -1,0 +1,200 @@
+/* index.css - Estilos globales y corporativos de IE Industrial Electric */
+:root {
+  /* Paleta de Colores Corporativos */
+  --color-brand-primary: #F5C400;     /* Amarillo Industrial brillante */
+  --color-brand-hover: #E0B300;       /* Amarillo más oscuro para interacciones */
+  --color-brand-light: #FFF9E6;       /* Amarillo muy suave para fondos de alerta */
+  
+  /* Escala de Grises y Neutros Modernos */
+  --color-bg-darkest: #0B0F17;        /* Negro azulado ultra premium */
+  --color-bg-darker: #131A26;         /* Gris muy oscuro para tarjetas y paneles */
+  --color-bg-dark: #1E293B;           /* Gris oscuro estándar */
+  --color-bg-medium: #334155;         /* Gris medio para bordes secundarios */
+  --color-text-primary: #F8FAFC;      /* Blanco roto premium */
+  --color-text-secondary: #94A3B8;    /* Gris texto secundario */
+  --color-text-muted: #64748B;        /* Gris apagado para placeholders y notas */
+  --color-border: #334155;            /* Color de bordes */
+  
+  /* Sistema de sombras */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 15px rgba(245, 196, 0, 0.3);
+  
+  /* Bordes */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+/* Reset y Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: var(--color-bg-darkest);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(245, 196, 0, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(30, 41, 59, 0.4) 0px, transparent 50%);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+}
+/* Botones Modernos */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+}
+.btn-primary {
+  background-color: var(--color-brand-primary);
+  color: #000000;
+}
+.btn-primary:hover {
+  background-color: var(--color-brand-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-secondary {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover {
+  background-color: var(--color-bg-medium);
+  color: #ffffff;
+}
+.btn-danger {
+  background-color: #EF4444;
+  color: #ffffff;
+}
+.btn-danger:hover {
+  background-color: #DC2626;
+}
+/* Inputs y Formularios */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--color-bg-dark);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px rgba(245, 196, 0, 0.15);
+}
+/* Scrollbar Personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-darkest);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-dark);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bg-medium);
+}
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+/* ==========================================
+   ESTILOS DE IMPRESIÓN PARA ORDEN DE PRODUCCIÓN
+   ========================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 11pt !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  /* Asegurar bordes y textos oscuros para fotocopias */
+  .print-border-dark {
+    border-color: #000000 !important;
+  }
+  
+  .print-text-black {
+    color: #000000 !important;
+  }
+  /* Las abreviaturas tipo EB, ITA */
+  .op-siglas {
+    font-size: 54pt !important; /* Adaptar para que quepa bien impreso */
+    color: #000000 !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+  }
+  .op-desc-small {
+    font-size: 11pt !important; /* 14px equivalente */
+    color: #000000 !important;
+    line-height: 1.4 !important;
+  }
+  /* Formato OP # */
+  .op-number-print {
+    font-size: 36pt !important; /* 48px equivalente */
+    color: #000000 !important;
+    font-weight: 800 !important;
+  }
+}
